@@ -37,7 +37,7 @@ export default class MakeController extends Command {
 
         const routeParam = flags.route ? `"${flags.route}"` : ''
 
-        const template = `import { ApiController, Controller, Get, HttpResult } from "@danielgl/steampunk";
+        const template = `import { ApiController, Controller } from "@danielgl/steampunk";
 
 @ApiController(${routeParam})
 export class ${controllerName} extends Controller {

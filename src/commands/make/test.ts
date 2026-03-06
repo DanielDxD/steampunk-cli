@@ -38,7 +38,7 @@ export default class MakeTest extends Command {
             this.error(`Test ${testFile} already exists at ${filePath}`)
         }
 
-        const template = `import { describe, expect, mock, test } from "bun:test";
+        const template = `import { describe, test } from "bun:test";
 
 describe("[Controller]", () => {
     

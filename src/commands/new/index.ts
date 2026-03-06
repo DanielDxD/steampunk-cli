@@ -23,6 +23,9 @@ export default class New extends Command {
         this.log(`Cloning template into ${args.name}...`)
         try {
             execSync(`git clone https://github.com/DanielDxD/steampunk-template ${args.name}`, { stdio: 'inherit' })
+            // Remove .git directory after cloning
+            const gitPath = join(projectPath, '.git')
+            execSync(`rm -rf "${gitPath}"`)
         } catch {
             this.error('Failed to clone repository.')
         }
