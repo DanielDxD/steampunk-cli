@@ -1,1 +1,1 @@
-{"root":["./src/index.ts","./src/commands/hello/index.ts","./src/commands/hello/world.ts"],"version":"5.9.3"}
+{"root":["./src/index.ts","./src/commands/make/controller.ts","./src/commands/make/service.ts","./src/commands/make/test.ts","./src/commands/new/index.ts"],"version":"5.9.3"}

@@ -20,7 +20,7 @@ $ npm install -g @danielgl/steampunk-cli
 $ stk COMMAND
 running command...
 $ stk (--version)
-@danielgl/steampunk-cli/0.0.0 darwin-arm64 node-v22.22.0
+@danielgl/steampunk-cli/1.0.0 darwin-arm64 node-v22.22.0
 $ stk --help [COMMAND]
 USAGE
   $ stk COMMAND
@@ -29,9 +29,11 @@ USAGE
 <!-- usagestop -->
 # Commands
 <!-- commands -->
-* [`stk hello PERSON`](#stk-hello-person)
-* [`stk hello world`](#stk-hello-world)
 * [`stk help [COMMAND]`](#stk-help-command)
+* [`stk make controller NAME`](#stk-make-controller-name)
+* [`stk make service NAME`](#stk-make-service-name)
+* [`stk make test NAME`](#stk-make-test-name)
+* [`stk new NAME`](#stk-new-name)
 * [`stk plugins`](#stk-plugins)
 * [`stk plugins add PLUGIN`](#stk-plugins-add-plugin)
 * [`stk plugins:inspect PLUGIN...`](#stk-pluginsinspect-plugin)
@@ -42,48 +44,6 @@ USAGE
 * [`stk plugins uninstall [PLUGIN]`](#stk-plugins-uninstall-plugin)
 * [`stk plugins unlink [PLUGIN]`](#stk-plugins-unlink-plugin)
 * [`stk plugins update`](#stk-plugins-update)
-
-## `stk hello PERSON`
-
-Say hello
-
-```
-USAGE
-  $ stk hello PERSON -f <value>
-
-ARGUMENTS
-  PERSON  Person to say hello to
-
-FLAGS
-  -f, --from=<value>  (required) Who is saying hello
-
-DESCRIPTION
-  Say hello
-
-EXAMPLES
-  $ stk hello friend --from oclif
-  hello friend from oclif! (./src/commands/hello/index.ts)
-```
-
-_See code: [src/commands/hello/index.ts](https://github.com/DanielDxD/steampunk-cli/steampunk-cli/blob/v0.0.0/src/commands/hello/index.ts)_
-
-## `stk hello world`
-
-Say hello world
-
-```
-USAGE
-  $ stk hello world
-
-DESCRIPTION
-  Say hello world
-
-EXAMPLES
-  $ stk hello world
-  hello world! (./src/commands/hello/world.ts)
-```
-
-_See code: [src/commands/hello/world.ts](https://github.com/DanielDxD/steampunk-cli/steampunk-cli/blob/v0.0.0/src/commands/hello/world.ts)_
 
 ## `stk help [COMMAND]`
 
@@ -104,6 +64,91 @@ DESCRIPTION
 ```
 
 _See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/v6.2.37/src/commands/help.ts)_
+
+## `stk make controller NAME`
+
+Create a new controller
+
+```
+USAGE
+  $ stk make controller NAME [-r <value>]
+
+ARGUMENTS
+  NAME  Name of the controller
+
+FLAGS
+  -r, --route=<value>  Route for the controller
+
+DESCRIPTION
+  Create a new controller
+
+EXAMPLES
+  $ stk make controller UserController
+
+  $ stk make controller UserController --route "/users"
+```
+
+_See code: [src/commands/make/controller.ts](https://github.com/DanielDxD/steampunk-cli/steampunk-cli/blob/v1.0.0/src/commands/make/controller.ts)_
+
+## `stk make service NAME`
+
+Create a new service
+
+```
+USAGE
+  $ stk make service NAME
+
+ARGUMENTS
+  NAME  Name of the service
+
+DESCRIPTION
+  Create a new service
+
+EXAMPLES
+  $ stk make service UserService
+```
+
+_See code: [src/commands/make/service.ts](https://github.com/DanielDxD/steampunk-cli/steampunk-cli/blob/v1.0.0/src/commands/make/service.ts)_
+
+## `stk make test NAME`
+
+Create a new test for a controller
+
+```
+USAGE
+  $ stk make test NAME
+
+ARGUMENTS
+  NAME  Name of the controller (e.g. Home)
+
+DESCRIPTION
+  Create a new test for a controller
+
+EXAMPLES
+  $ stk make test User
+```
+
+_See code: [src/commands/make/test.ts](https://github.com/DanielDxD/steampunk-cli/steampunk-cli/blob/v1.0.0/src/commands/make/test.ts)_
+
+## `stk new NAME`
+
+Clone steampunk template and install dependencies
+
+```
+USAGE
+  $ stk new NAME
+
+ARGUMENTS
+  NAME  Name of the project
+
+DESCRIPTION
+  Clone steampunk template and install dependencies
+
+EXAMPLES
+  $ stk new my-new-project
+```
+
+_See code: [src/commands/new/index.ts](https://github.com/DanielDxD/steampunk-cli/steampunk-cli/blob/v1.0.0/src/commands/new/index.ts)_
 
 ## `stk plugins`
 

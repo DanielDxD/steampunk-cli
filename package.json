@@ -1,7 +1,7 @@
 {
   "name": "@danielgl/steampunk-cli",
   "description": "The Steampunk ultimate CLI",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "author": "Daniel Lopes",
   "bin": {
     "stk": "./bin/run.js"
